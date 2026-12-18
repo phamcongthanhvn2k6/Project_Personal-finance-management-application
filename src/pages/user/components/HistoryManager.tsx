@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../../../redux/store";
 import {
@@ -103,22 +103,6 @@ export default function HistoryManager() {
 
     showToast("Thêm giao dịch thành công!", "success");
   }
-
-  // ✅ Tổng tiền đã tiêu trong tháng
-  const totalSpent = useMemo(() => {
-    return transactions.list.reduce((sum, t) => sum + (t.total || 0), 0);
-  }, [transactions.list]);
-
-  // ✅ Tổng ngân sách của tháng
-  const totalBudget = useMemo(() => {
-    const sum = (currentMonthly?.categories || []).reduce(
-      (acc: number, c: any) => acc + (c.budget || 0),
-      0
-    );
-    return sum;
-  }, [currentMonthly]);
-
-  const remaining = totalBudget - totalSpent;
 
   // ✅ Reset trang khi đổi tháng
   useEffect(() => {
